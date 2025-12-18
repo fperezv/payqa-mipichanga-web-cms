@@ -1,0 +1,100 @@
+<mat-progress-bar
+        *ngIf="actionLoading"
+        class="example-margin"
+        color="primary"
+        mode="indeterminate">
+</mat-progress-bar>
+
+<div class="card card-custom gutter-b">
+    <div class="card-header card-head-lg">
+        <div class="card-title">
+            <h3 class="card-label">Complejos</h3>
+        </div>
+        <div class="card-toolbar">
+            <button mat-raised-button matTooltip="Crear nuevo complejo" color="primary" type="button"
+                    (click)="newLocation()">
+                <span>Nuevo complejo</span>
+            </button>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-1"></div>
+            <div class="col-md-10">
+                <div class="form-group">
+                    <mat-form-field class="mat-form-field-fluid">
+                        <input matInput placeholder="Filtro" [(ngModel)]="filter" (ngModelChange)="applyFilter()">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+
+        <mat-table class="lmat-elevation-z8" #table [dataSource]="dataSource" matSort #sort1="matSort"
+                   matSortActive="id">
+
+            <ng-container matColumnDef="name">
+                <!-- ATTRIBUTE mat-sort-header  for sorting | https://material.angular.io/components/sort/overview -->
+                <mat-header-cell *matHeaderCellDef mat-sort-header>Nombre</mat-header-cell>
+                <mat-cell *matCellDef="let location">
+                    {{location.name}}
+                    <span *ngIf="!location.active">&nbsp;-&nbsp;<strong>Borrador</strong></span>
+                </mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="district">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>Distrito</mat-header-cell>
+                <mat-cell *matCellDef="let location">{{location.district.name}}</mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="address">
+                <mat-header-cell *matHeaderCellDef>Dirección</mat-header-cell>
+                <mat-cell *matCellDef="let location">{{location.address}}</mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="fields">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>Nro. Canchas</mat-header-cell>
+                <mat-cell *matCellDef="let location">{{location.fields}}</mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="updateDate">
+                <mat-header-cell *matHeaderCellDef>&Uacute;ltima modificaci&oacute;n
+                </mat-header-cell>
+                <mat-cell *matCellDef="let location"
+                          class="email-cell">{{location.updateDate || location.createDate | date: 'dd/MM/yyyy HH:mm'}}</mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+                <mat-header-cell *matHeaderCellDef>Acciones</mat-header-cell>
+                <mat-cell *matCellDef="let location">
+                    <button mat-icon-button color="primary" matTooltip="Editar complejo"
+                            (click)="editLocation(location.id)">
+                        <mat-icon>create</mat-icon>
+                    </button>&nbsp;
+
+                    <button mat-icon-button color="accent" matTooltip="Hacer una copia del complejo"
+                            (click)="copyLocation(location)">
+                        <mat-icon>content_copy</mat-icon>
+                    </button>&nbsp;
+
+                    <button mat-icon-button color="warn" matTooltip="Eliminar complejo" type="button"
+                            (click)="deleteLocation(location.id)">
+                        <mat-icon>delete</mat-icon>
+                    </button>&nbsp;
+                </mat-cell>
+            </ng-container>
+
+            <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+
+            <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+        </mat-table>
+
+        <div class="mat-table-message" *ngIf="!dataSource.hasItems">No se han encontrado complejos</div>
+
+        <div class="mat-table__bottom mat-table__bottom--padding">
+            <mat-spinner [diameter]="20" *ngIf="dataSource.loading | async"></mat-spinner>
+            <mat-paginator [pageSize]="pageSize" [pageSizeOptions]="[10, 15, 20, 100, 200]" [length]="dataSource.paginator | async"
+                           [showFirstLastButtons]="true"></mat-paginator>
+        </div>
+    </div>
+</div>

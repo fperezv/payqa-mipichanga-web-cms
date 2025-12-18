@@ -1,0 +1,103 @@
+<div class="card card-custom">
+    <div class="card-header" style="background: #2e3448">
+        <div class="card-title">
+            <img alt="logo" src="assets/img/logos/logo-clean.png" style="width: 110px; height: 25px"/>
+        </div>
+        <div class="card-toolbar">
+            <button mat-raised-button color="danger" type="button" (click)="goToComplete()">
+                Cerrar
+            </button>
+        </div>
+    </div>
+    <!-- Body -->
+    <div class="card-body">
+        <!--begin::Item-->
+        <div class="d-flex align-items-center mb-10">
+            <!--begin::Bullet-->
+            <span class="bullet bullet-bar bg-success align-self-stretch mr-4"></span>
+            <!--end::Bullet-->
+
+            <!--begin::Text-->
+            <div class="d-flex flex-column flex-grow-1">
+                <a href="javascript:;" class="text-dark-75 text-hover-primary font-weight-bold font-size-lg mb-1">
+                    {{paymentResponse?.purchaseNumber}}
+                </a>
+                <span class="text-muted font-weight-bold">
+                    N&uacute;mero de pedido
+                </span>
+            </div>
+        </div>
+        <!--end:Item-->
+
+        <!--begin::Item-->
+        <div class="d-flex align-items-center mb-10">
+            <!--begin::Bullet-->
+            <span class="bullet bullet-bar bg-primary align-self-stretch mr-4"></span>
+            <!--end::Bullet-->
+
+            <!--begin::Text-->
+            <div class="d-flex flex-column flex-grow-1">
+                <a href="javascript:;" class="text-dark-75 text-hover-primary font-weight-bold font-size-lg mb-1">
+                    {{paymentResponse?.creditCard}}
+                </a>
+                <span class="text-muted font-weight-bold">
+                    {{paymentResponse?.brand}}
+                </span>
+            </div>
+        </div>
+        <!--end::Item-->
+
+        <!--begin::Item-->
+        <div class="d-flex align-items-center mb-10">
+            <!--begin::Bullet-->
+            <span class="bullet bullet-bar bg-warning align-self-stretch mr-4"></span>
+            <!--end::Bullet-->
+
+            <!--begin::Text-->
+            <div class="d-flex flex-column flex-grow-1">
+                <a href="javascript:;"
+                   class="text-dark-75 text-hover-primary font-size-sm font-weight-bold font-size-lg mb-1">
+                    {{paymentResponse?.amount}} {{paymentResponse?.currency}}
+                </a>
+                <span class="text-muted font-weight-bold">
+                    Importe
+                </span>
+            </div>
+        </div>
+        <!--end::Item-->
+
+        <!--begin::Item-->
+        <div class="d-flex align-items-center mb-10">
+            <!--begin::Bullet-->
+            <span class="bullet bullet-bar bg-info align-self-stretch mr-4"></span>
+            <!--end::Bullet-->
+
+            <!--begin::Text-->
+            <div class="d-flex flex-column flex-grow-1">
+                <a href="javascript:;" class="text-dark-75 text-hover-primary font-weight-bold font-size-lg mb-1">
+                    {{paymentResponse?.productDescription}}
+                </a>
+                <span class="text-muted font-weight-bold">
+                    Descripci&oacute;n
+                </span>
+            </div>
+        </div>
+        <!--end::Item-->
+
+        <p class="mb-0">
+            <strong>Importante</strong><br/>
+            <span>Por favor, tome una captura de pantalla de este recibo y guárdela para su verificación al momento de hacer efectiva su reserva.</span>
+        </p>
+    </div>
+    <div class="card-footer">
+        <p>Todos los derechos reservados a Korgan S.A.C.</p>
+        <div>
+            <!--
+                <a href="#">T&eacute;rminos y Condiciones</a>
+                &nbsp;&&nbsp;
+                <a href="#">Pol&iacute;tica de Privacidad</a>
+            -->
+            <span>Puedes acceder a la Política de Cancelaciones y a los Términos y Condiciones del servicio dentro de la aplicaci&oacute;n.</span>
+        </div>
+    </div>
+</div>

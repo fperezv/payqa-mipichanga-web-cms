@@ -1,0 +1,3 @@
+export const LOCKED_EVENT_COLOR = '#D1D1D1';
+export const AVAILABLE_EVENT_COLOR = '#71FFC1';
+export const NOT_AVAILABLE_EVENT_COLOR = '#5190FF';

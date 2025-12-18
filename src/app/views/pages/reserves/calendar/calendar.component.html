@@ -1,0 +1,35 @@
+<mat-progress-bar
+        *ngIf="actionLoading"
+        class="example-margin"
+        color="primary"
+        mode="indeterminate">
+</mat-progress-bar>
+
+<div class="card card-custom gutter-b">
+    <div class="card-header card-head-lg">
+        <div class="card-title">
+            <h3 class="card-label">Calendario de horarios</h3>
+        </div>
+        <div class="card-toolbar">
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="form-group">
+            <mat-form-field class="mat-form-field-fluid">
+                <input matInput placeholder="Cancha" [matAutocomplete]="field_autocomplete" [(ngModel)]="filterForField"
+                       (ngModelChange)="onFilterChange()" (focusout)="onFilterOut()">
+                <mat-autocomplete #field_autocomplete="matAutocomplete">
+                    <mat-option *ngIf="isSearchingFields">Buscando...</mat-option>
+                    <mat-option *ngFor="let field of filteredFields | async"
+                                (onSelectionChange)="onFieldChange($event)"
+                                [value]="field.location.name + '(' + field.location.address + ') - ' + field.name"
+                                [id]="field.id.toString()">
+                        {{field.location.name}} ({{field.location.address}}) - {{field.name}}
+                    </mat-option>
+                </mat-autocomplete>
+            </mat-form-field>
+        </div>
+
+        <full-calendar #calendar [options]="calendarOptions"></full-calendar>
+    </div>
+</div>

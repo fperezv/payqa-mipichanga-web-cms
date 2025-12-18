@@ -1,0 +1,116 @@
+<div class="card card-custom gutter-b">
+    <div class="card-header">
+        <div class="card-title">
+            <h3 class="card-label">Informaci&oacute;n de usuario</h3>
+        </div>
+        <div class="card-toolbar">
+            <button mat-raised-button color="primary" type="button" (click)="save()">
+                <span>Guardar</span>
+            </button>
+        </div>
+    </div>
+    <div class="card-body">
+        <form [formGroup]="userForm" class="form form-group-seperator-dashed" (ngSubmit)="save()">
+
+            <kt-alert *ngIf="hasFormErrors || errorMessage" type="warn" [showCloseButton]="true" [duration]="10000">
+                {{errorMessage || 'El formulario tiene algunos errores de llenado, por favor revísalos y vuelve a intentar.'}}
+            </kt-alert>
+
+            <div class="form-section form-section-first">
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <input matInput placeholder="Rol" formControlName="role"
+                                       [matAutocomplete]="role_autocomplete">
+                                <mat-autocomplete #role_autocomplete="matAutocomplete"
+                                                  (optionSelected)="onRoleChange($event)">
+                                    <mat-option *ngFor="let role of filteredRoles | async" [value]="role">
+                                        {{role}}
+                                    </mat-option>
+                                </mat-autocomplete>
+                                <mat-error>
+                                    Rol es <strong>requerido</strong>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <input matInput placeholder="Nombre" formControlName="name">
+                                <mat-error>
+                                    Nombre es <strong>requerido</strong>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <input matInput placeholder="Correo electrónico" formControlName="email" type="email">
+                                <mat-error>
+                                    Correo electr&oacute;nico es <strong>requerido</strong>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <input matInput placeholder="Contraseña" formControlName="password" type="password">
+                                <mat-error>
+                                    Contrase&ntilde;a es <strong>requerida</strong>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <input matInput placeholder="Celular" formControlName="mobilePhone"
+                                       type="text">
+                                <mat-error>
+                                    Celular es <strong>requerido</strong>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <mat-select placeholder="Tipo de documento" formControlName="documentType">
+                                    <mat-option value="1">DNI</mat-option>
+                                    <mat-option value="2">Carn&eacute;t de extranjer&iacute;a</mat-option>
+                                    <mat-option value="3">Pasaporte</mat-option>
+                                </mat-select>
+                                <mat-error>
+                                    Tipo de documento es <strong>requerido</strong>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <input matInput placeholder="Número de documento" formControlName="documentNumber"
+                                       type="text">
+                                <mat-error>
+                                    N&uacute;mero de documento es <strong>requerido</strong>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</div>

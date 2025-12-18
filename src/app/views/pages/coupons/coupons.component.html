@@ -1,0 +1,124 @@
+<mat-progress-bar
+        *ngIf="actionLoading"
+        class="example-margin"
+        color="primary"
+        mode="indeterminate">
+</mat-progress-bar>
+
+<kt-alert *ngIf="errorMessage" type="warn" [showCloseButton]="true" [duration]="10000">
+    {{errorMessage}}
+</kt-alert>
+
+<div class="card card-custom gutter-b">
+    <div class="card-header card-head-lg">
+        <div class="card-title">
+            <h3 class="card-label">Cupones</h3>
+        </div>
+        <div class="card-toolbar">
+            <button mat-raised-button matTooltip="Crear nuevo cupón" color="primary" type="button"
+                    (click)="newCoupon()">
+                <span>Nuevo cupón</span>
+            </button>
+        </div>
+    </div>
+    <div class="card-body">
+        <!--
+        <div class="row">
+            <div class="col-md-1"></div>
+            <div class="col-md-10">
+                <div class="form-group">
+                    <mat-form-field class="mat-form-field-fluid">
+                        <input matInput placeholder="Filtro" [(ngModel)]="filter" (ngModelChange)="applyFilter()">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+        -->
+
+        <mat-table class="lmat-elevation-z8" [dataSource]="dataSource" matSort #sort1="matSort" matSortActive="id">
+
+            <ng-container matColumnDef="code">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>C&oacute;digo</mat-header-cell>
+                <mat-cell *matCellDef="let coupon">{{coupon.code}}</mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="quantity">
+                <mat-header-cell *matHeaderCellDef>Precio / Porcentaje</mat-header-cell>
+                <mat-cell *matCellDef="let coupon">
+                    {{coupon.amount ? 'S/ ' + coupon.amount.toFixed(2) : coupon.percentage.toFixed(1) + '%'}}
+                </mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="for">
+                <mat-header-cell *matHeaderCellDef>Complejo / Cancha</mat-header-cell>
+                <mat-cell
+                        *matCellDef="let coupon"
+                        matTooltip="{{
+                        coupon.location ?
+                            ('Complejo: ' + coupon.location.name + ' (' + coupon.location.address + ')') :
+                            ('Cancha de complejo: ' + coupon.field.location.name + ' (' + coupon.field.location.address + ') - ' + coupon.field.name)
+                        }}"
+                >
+                    {{
+                    coupon.location ?
+                        (coupon.location.name + ' (' + coupon.location.address + ')') :
+                        (coupon.field.location.name + ' (' + coupon.field.location.address + ') - ' + coupon.field.name)
+                    }}
+                </mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="startDate">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>Fecha inicio</mat-header-cell>
+                <mat-cell *matCellDef="let coupon">{{coupon.startDate}}</mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="endDate">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>Fecha fin</mat-header-cell>
+                <mat-cell *matCellDef="let coupon">{{coupon.endDate}}</mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>Estado</mat-header-cell>
+                <mat-cell *matCellDef="let coupon">{{resolveStatus(coupon.status)}}</mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="updateDate">
+                <mat-header-cell *matHeaderCellDef>&Uacute;ltima modificaci&oacute;n
+                </mat-header-cell>
+                <mat-cell *matCellDef="let coupon">
+                    {{coupon.updateDate || coupon.createDate | date: 'dd/MM/yyyy HH:mm'}}
+                </mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+                <mat-header-cell *matHeaderCellDef>Acciones</mat-header-cell>
+                <mat-cell *matCellDef="let coupon">
+                    <button
+                            *ngIf="isAbleToDelete(coupon)"
+                            mat-icon-button
+                            color="warn"
+                            matTooltip="Eliminar cupón"
+                            type="button"
+                            (click)="deleteCoupon(coupon.id)"
+                    >
+                        <mat-icon>delete</mat-icon>
+                    </button>&nbsp;
+                </mat-cell>
+            </ng-container>
+
+            <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+
+            <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+        </mat-table>
+        <!-- Message for empty data  -->
+        <div class="mat-table-message" *ngIf="!dataSource.hasItems">No se han encontrado cupones</div>
+
+        <div class="mat-table__bottom mat-table__bottom--padding">
+            <mat-spinner [diameter]="20" *ngIf="dataSource.loading | async"></mat-spinner>
+            <mat-paginator [pageSize]="pageSize" [pageSizeOptions]="[10, 15, 20, 100, 200]"
+                           [length]="dataSource.paginator | async"
+                           [showFirstLastButtons]="true"></mat-paginator>
+        </div>
+    </div>
+</div>

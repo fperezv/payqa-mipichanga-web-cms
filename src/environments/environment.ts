@@ -1,0 +1,22 @@
+// This file can be replaced during build by using the `fileReplacements` array.
+// `ng build --prod` replaces `environment.ts` with `environment.prod.ts`.
+// The list of file replacements can be found in `angular.json`.
+
+export const environment = {
+  production: false,
+  authTokenKey: 'authce9d77b308c149d5992a80073637e4d5',
+  merchantId: '100128038',
+  dataAccessUrl: 'http://localhost:13000/payqa-mipichanga-ws-dataaccess',
+  securityUrl: 'http://localhost:13003/payqa-mipichanga-ws-security',
+  reserveUrl: 'https://int.payqa.dev/payqa-mipichanga-ws-reserve'
+};
+
+
+/*
+ * For easier debugging in development mode, you can import the following file
+ * to ignore zone related complete stack frames such as `zone.run`, `zoneDelegate.invokeTask`.
+ *
+ * This import should be commented out in production mode because it will have a negative impact
+ * on performance if an complete is thrown.
+ */
+// import 'zone.js/dist/zone-complete';  // Included with Angular CLI.

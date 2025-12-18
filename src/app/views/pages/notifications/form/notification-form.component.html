@@ -1,0 +1,52 @@
+<div class="card card-custom gutter-b">
+  <div class="card-header">
+    <div class="card-title">
+      <h3 class="card-label">Informaci&oacute;n de la notificaci&oacute;n</h3>
+    </div>
+    <div class="card-toolbar">
+      <button mat-raised-button color="primary" type="button" (click)="save()">
+        <span>Guardar</span>
+      </button>
+    </div>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="notificationForm" class="form form-group-seperator-dashed" (ngSubmit)="save()">
+
+      <kt-alert *ngIf="hasFormErrors || errorMessage" type="warn" [showCloseButton]="true" [duration]="10000">
+        {{errorMessage || 'El formulario tiene algunos errores de llenado, por favor revísalos y vuelve a intentar.'}}
+      </kt-alert>
+
+      <div class="form-section form-section-first">
+        <div class="form-group">
+          <mat-form-field class="mat-form-field-fluid">
+            <input matInput placeholder="Descripción" formControlName="description">
+            <mat-error>
+              Descripci&oacute;n es <strong>requerida</strong>
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-group">
+          <mat-slide-toggle (change)="eraser = !eraser" class="pb-5"
+                            [checked]="eraser">
+            ¿Borrador?
+          </mat-slide-toggle>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 col-sm-12">
+            <div class="form-group" *ngIf="eraser">
+              <mat-form-field class="mat-form-field-fluid">
+                <input matInput [min]="today" [matDatepicker]="publicationDate" formControlName="publicationDate"
+                       placeholder="Fecha de publicación" disabled>
+                <mat-datepicker-toggle matSuffix [for]="publicationDate"></mat-datepicker-toggle>
+                <mat-datepicker #publicationDate disabled="false"></mat-datepicker>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</div>

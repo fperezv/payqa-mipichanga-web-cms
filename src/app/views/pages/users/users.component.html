@@ -1,0 +1,75 @@
+<div class="card card-custom gutter-b">
+    <div class="card-header card-head-lg">
+        <div class="card-title">
+            <h3 class="card-label">Usuarios</h3>
+        </div>
+        <div class="card-toolbar">
+            <button mat-raised-button matTooltip="Crear nuevo usuario" color="primary" type="button"
+                    (click)="newUser()">
+                <span>Nuevo usuario</span>
+            </button>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-1"></div>
+            <div class="col-md-10">
+                <div class="form-group">
+                    <mat-form-field class="mat-form-field-fluid">
+                        <input matInput placeholder="Filtro" [(ngModel)]="filter" (ngModelChange)="applyFilter()">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+
+        <mat-table class="lmat-elevation-z8" [dataSource]="dataSource" matSort
+                   matSortActive="id">
+
+            <ng-container matColumnDef="name">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>Nombre</mat-header-cell>
+                <mat-cell *matCellDef="let user">{{user.name}}</mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="email">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>Correo Electr&oacute;nico</mat-header-cell>
+                <mat-cell *matCellDef="let user">{{user.email}}</mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="role">
+                <mat-header-cell *matHeaderCellDef>Perfil</mat-header-cell>
+                <mat-cell *matCellDef="let user">{{user.roles.length == 0 ? '' : user.roles[0].name}}</mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+                <mat-header-cell *matHeaderCellDef>Acciones</mat-header-cell>
+                <mat-cell *matCellDef="let user">
+                    <button mat-icon-button color="primary" matTooltip="Editar usuario" type="button"
+                            (click)="editUser(user.id)">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button color="accent" matTooltip="Cambiar contraseña" type="button"
+                            (click)="changePassword(user)">
+                        <mat-icon>lock</mat-icon>
+                    </button>
+                    <button mat-icon-button color="warn" matTooltip="Eliminar usuario" type="button"
+                            (click)="deleteUser(user.id)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </mat-cell>
+            </ng-container>
+
+            <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+
+            <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+        </mat-table>
+        <!-- Message for empty data  -->
+        <div class="mat-table-message" *ngIf="!dataSource.hasItems">No se han encontrado usuarios</div>
+
+        <div class="mat-table__bottom mat-table__bottom--padding">
+            <mat-spinner [diameter]="20" *ngIf="dataSource.loading | async"></mat-spinner>
+            <mat-paginator [pageSize]="pageSize" [pageSizeOptions]="[10, 15, 20, 100, 200]" [length]="dataSource.paginator | async"
+                           [showFirstLastButtons]="true"></mat-paginator>
+        </div>
+    </div>
+</div>

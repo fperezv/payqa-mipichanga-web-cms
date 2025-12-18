@@ -1,0 +1,247 @@
+<mat-progress-bar
+        *ngIf="actionLoading"
+        class="example-margin"
+        color="primary"
+        mode="indeterminate">
+</mat-progress-bar>
+
+<div class="card card-custom gutter-b">
+    <div class="card-header">
+        <div class="card-title">
+            <h3 class="card-label">Informaci&oacute;n de la cancha</h3>
+        </div>
+        <div class="card-toolbar">
+            <button mat-raised-button
+                    [disabled]="actionLoading"
+                    color="primary"
+                    type="button"
+                    (click)="save()">
+                <span>Guardar</span>
+            </button>
+        </div>
+    </div>
+    <div class="card-body">
+        <form [formGroup]="fieldForm" class="form form-group-seperator-dashed" (ngSubmit)="save()">
+
+            <kt-alert *ngIf="hasFormErrors || errorMessage" type="warn" [showCloseButton]="true" [duration]="10000">
+                {{errorMessage || 'El formulario tiene algunos errores de llenado, por favor revísalos y vuelve a intentar.'}}
+            </kt-alert>
+
+            <mat-tab-group>
+                <mat-tab label="Información general">
+                    <div class="form-section form-section-first">
+                        <div class="row">
+                            <div class="col-md-4 col-sm-12 kt-margin-bottom-10-mobile text-center">
+
+                                <img [src]="fieldPresentationPhoto | async"
+                                     alt="{{field.name}}" style="max-width: 100%; max-height: 300px" class="mb-5">
+                                <br/>
+                                <input #fieldPhoto type="file" (change)="showCropper($event)" hidden
+                                       accept="image/png,image/jpeg,image/jpg">
+                                <button mat-raised-button color="accent" type="button" (click)="fieldPhoto.click()">
+                                    <span>Cambiar imagen</span>
+                                </button>
+
+                            </div>
+                            <div class="col-md-8 col-sm-12 kt-margin-bottom-10-mobile">
+                                <div class="form-group">
+                                    <mat-form-field class="mat-form-field-fluid">
+                                        <input matInput placeholder="Complejo" formControlName="location"
+                                               [matAutocomplete]="location_autocomplete">
+                                        <mat-autocomplete #location_autocomplete="matAutocomplete"
+                                                          (optionSelected)="onLocationChange($event)">
+                                            <mat-option *ngFor="let location of filteredLocations | async"
+                                                        [value]="location">
+                                                {{location}}
+                                            </mat-option>
+                                        </mat-autocomplete>
+                                        <mat-error>
+                                            Complejo es <strong>requerido</strong>
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="form-group">
+                                    <mat-form-field class="mat-form-field-fluid">
+                                        <input matInput
+                                               autocomplete="off"
+                                               placeholder="Nombre"
+                                               formControlName="name">
+                                        <mat-error>
+                                            Nombre es <strong>requerido</strong>
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 kt-margin-bottom-10-mobile">
+                                        <div class="form-group">
+                                            <mat-form-field class="mat-form-field-fluid">
+                                                <mat-select class="w-100" placeholder="Material"
+                                                            formControlName="material">
+                                                    <mat-option [value]="material.id"
+                                                                *ngFor="let material of materials;">{{material.name}}</mat-option>
+                                                </mat-select>
+                                                <mat-error>
+                                                    Material es
+                                                    <strong>requerido</strong>
+                                                </mat-error>
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 kt-margin-bottom-10-mobile">
+                                        <div class="form-group">
+                                            <mat-form-field class="mat-form-field-fluid">
+                                                <mat-select class="w-100" placeholder="Jugadores"
+                                                            formControlName="division">
+                                                    <mat-option [value]="division.id"
+                                                                *ngFor="let division of divisions;">{{division.name}}</mat-option>
+                                                </mat-select>
+                                                <mat-error>
+                                                    Judadores es
+                                                    <strong>requerido</strong>
+                                                </mat-error>
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--
+                                <div class="form-group">
+                                    <mat-slide-toggle (change)="canDivided = !canDivided" class="pb-5"
+                                                      [checked]="canDivided">
+                                        ¿Puede ser dividida?
+                                        &nbsp;
+                                        <a href="javascript:;" (click)="showInfoAboutCanDivided()">m&aacute;s informaci&oacute;n...</a>
+                                    </mat-slide-toggle>
+                                </div>
+                                -->
+
+                                <div class="form-group">
+                                    <mat-slide-toggle (change)="eraser = !eraser" class="pb-5"
+                                                      [checked]="eraser">
+                                        ¿Borrador?
+                                    </mat-slide-toggle>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 col-sm-12">
+                                        <div class="form-group" *ngIf="eraser">
+                                            <mat-form-field class="mat-form-field-fluid">
+                                                <input matInput [min]="today" [matDatepicker]="publicationDate"
+                                                       formControlName="publicationDate"
+                                                       placeholder="Fecha de publicación" disabled>
+                                                <mat-datepicker-toggle matSuffix
+                                                                       [for]="publicationDate"></mat-datepicker-toggle>
+                                                <mat-datepicker #publicationDate disabled="false"></mat-datepicker>
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </mat-tab>
+                <!-- Divisiones -->
+                <mat-tab label="Divsiones" *ngIf="canDivided">
+
+                </mat-tab>
+                <!-- End: Divisiones -->
+                <!-- Horario & Tarifas -->
+                <mat-tab label="Horario & Tarifas">
+                    <div class="row">
+                        <div class="col-md-6 kt-margin-bottom-10-mobile">
+                            <div class="form-group ml-3">
+                                <div class="clearfix" *ngFor="let scheduleItem of scheduleItems">
+                                    <mat-slide-toggle (change)="onScheduleToggle(scheduleItem, $event)"
+                                                      [checked]="scheduleItem.checked">
+                                        {{scheduleItem.displayValue}}
+                                    </mat-slide-toggle>
+                                    <br/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 kt-margin-bottom-10-mobile">
+                            <div class="form-group">
+                                <mat-form-field class="mat-form-field-fluid">
+                                    <input matInput
+                                           autocomplete="off"
+                                           placeholder="Tarifa (costo por hora)"
+                                           formControlName="pricePerHour"
+                                           type="number">
+                                    <mat-error>
+                                        Tarifa <strong>requerida</strong>
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div class="form-group">
+                                <mat-slide-toggle (change)="includesNightPricePerHour = !includesNightPricePerHour"
+                                                  class="pb-5"
+                                                  [checked]="includesNightPricePerHour">
+                                    ¿Incluye tarifa nocturna?
+                                </mat-slide-toggle>
+                            </div>
+                            <div class="row" *ngIf="includesNightPricePerHour">
+                                <div class="col-md-6 kt-margin-bottom-10-mobile">
+                                    <div class="form-group">
+                                        <mat-form-field class="mat-form-field-fluid">
+                                            <mat-select class="w-100"
+                                                        placeholder="Hora inicial"
+                                                        formControlName="nightStartHour">
+                                                <mat-option value="{{startHour.hour}}"
+                                                            *ngFor="let startHour of nightHours;">{{startHour.displayHour}}</mat-option>
+                                            </mat-select>
+                                            <mat-error>
+                                                Hora inicial es <strong>requerido</strong>
+                                            </mat-error>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 kt-margin-bottom-10-mobile">
+                                    <div class="form-group">
+                                        <mat-form-field class="mat-form-field-fluid">
+                                            <input matInput
+                                                   autocomplete="off"
+                                                   placeholder="Tarifa nocturna"
+                                                   formControlName="nightPricePerHour"
+                                                   type="number">
+                                            <mat-error>
+                                                Tarifa nocturna <strong>requerida</strong>
+                                            </mat-error>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </mat-tab>
+                <!-- End: Horario & Tarifas -->
+                <mat-tab label="Extras">
+                    <ng-template matTabContent>
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <input matInput
+                                       autocomplete="off" placeholder="Estacionamientos" formControlName="parking"
+                                       type="number">
+                            </mat-form-field>
+                        </div>
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <input matInput
+                                       autocomplete="off" placeholder="Duchas" formControlName="showers" type="number">
+                            </mat-form-field>
+                        </div>
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <input matInput
+                                       autocomplete="off" placeholder="Café / Bodega" formControlName="coffee"
+                                       type="number">
+                            </mat-form-field>
+                        </div>
+                    </ng-template>
+                </mat-tab>
+            </mat-tab-group>
+
+        </form>
+    </div>
+</div>

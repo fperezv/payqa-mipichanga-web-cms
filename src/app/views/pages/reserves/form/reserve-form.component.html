@@ -1,0 +1,97 @@
+<div class="card card-custom gutter-b">
+    <div class="card-header">
+        <div class="card-title">
+            <h3 class="card-label">Informaci&oacute;n de la reserva</h3>
+        </div>
+        <div class="card-toolbar">
+            <button mat-raised-button color="primary" type="button" (click)="save()">
+                <span>Guardar</span>
+            </button>
+        </div>
+    </div>
+    <div class="card-body">
+        <form [formGroup]="reserveForm" class="form form-group-seperator-dashed" (ngSubmit)="save()">
+
+            <kt-alert *ngIf="hasFormErrors || errorMessage" type="warn" [showCloseButton]="true" [duration]="10000">
+                {{errorMessage || 'El formulario tiene algunos errores de llenado, por favor revísalos y vuelve a intentar.'}}
+            </kt-alert>
+
+            <div class="form-section form-section-first">
+
+                <div class="form-group">
+                    <mat-form-field class="mat-form-field-fluid">
+                        <input matInput placeholder="Cancha" formControlName="field"
+                               [matAutocomplete]="field_autocomplete">
+                        <mat-autocomplete #field_autocomplete="matAutocomplete">
+                            <mat-option *ngIf="isSearchingFields">Buscando...</mat-option>
+                            <mat-option *ngFor="let field of filteredFields | async"
+                                        (onSelectionChange)="onFieldChange($event)"
+                                        [value]="field.location.name + ' (' + field.location.address + ') - ' + field.name"
+                                        [id]="field.id.toString()">
+                                {{field.location.name}} ({{field.location.address}}) - {{field.name}}
+                            </mat-option>
+                        </mat-autocomplete>
+                        <mat-error>
+                            Cancha es <strong>requerida</strong>
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <input matInput [min]="today" [matDatepicker]="date" formControlName="date"
+                                       placeholder="Fecha" disabled>
+                                <mat-datepicker-toggle matSuffix [for]="date"></mat-datepicker-toggle>
+                                <mat-datepicker #date disabled="false"></mat-datepicker>
+                                <mat-error>
+                                    Fecha es <strong>requerida</strong>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div class="form-group ml-3">
+                            <div class="clearfix" *ngFor="let scheduleItem of scheduleItems">
+                                <mat-slide-toggle (change)="onScheduleToggle(scheduleItem, $event)"
+                                                  [checked]="scheduleItem.checked">
+                                    {{scheduleItem.displayValue}}
+                                </mat-slide-toggle>
+                                <br/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <input matInput placeholder="Precio" formControlName="price" type="number" readonly>
+                                <mat-error>
+                                    Precio es <strong>requerido</strong>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <input matInput placeholder="Cliente" formControlName="customer" type="text">
+                                <mat-error>
+                                    Nombre de cliente es <strong>requerido</strong>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <mat-select placeholder="Estado" formControlName="status">
+                                    <mat-option value="1">Pagada</mat-option>
+                                    <mat-option value="2">Completada</mat-option>
+                                </mat-select>
+                                <mat-error>
+                                    Estado es <strong>requerido</strong>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</div>

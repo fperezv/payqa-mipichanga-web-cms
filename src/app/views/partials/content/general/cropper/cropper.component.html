@@ -1,0 +1,26 @@
+<div class="card card-custom">
+  <div class="card-header">
+    <div class="card-title">
+      <h3 class="card-label">Cortar imagen</h3>
+    </div>
+  </div>
+  <div class="card-body">
+    <image-cropper
+      [imageChangedEvent]="data.image"
+      [maintainAspectRatio]="true"
+      [aspectRatio]="data.ratio"
+      [resizeToWidth]="0"
+      format="png"
+      (imageCropped)="imageCropped($event)">
+    </image-cropper>
+  </div>
+  <div class="card-footer">
+    <div class="d-flex justify-content-between">
+      <div class="mr-2"></div>
+      <div>
+        <button mat-button (click)="onCancel()">Cancelar</button>&nbsp;
+        <button mat-button (click)="onConfirm()" color="primary" cdkFocusInitial>Confirmar</button>
+      </div>
+    </div>
+  </div>
+</div>

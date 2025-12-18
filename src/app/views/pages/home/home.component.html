@@ -1,0 +1,211 @@
+<div class="card card-custom gutter-b">
+    <div class="card-header card-head-lg">
+        <div class="card-title">
+            <h3 class="card-label">Inicio</h3>
+        </div>
+        <div class="card-toolbar">
+            <ng-template #newLocationInHome ngxPermissionsOnly="newLocationInHome">
+                <button mat-raised-button matTooltip="Crear nuevo complejo" color="primary" type="button"
+                        (click)="newLocation()">
+                    <span>Nuevo complejo</span>
+                </button>&nbsp;&nbsp;
+            </ng-template>
+
+            <ng-template #newFieldInHome ngxPermissionsOnly="newFieldInHome">
+                <button mat-raised-button matTooltip="Crear nueva cancha" color="primary" type="button"
+                        (click)="newField()">
+                    <span>Nueva cancha</span>
+                </button>&nbsp;&nbsp;
+            </ng-template>
+
+            <ng-template #newNotificationInHome ngxPermissionsOnly="newNotificationInHome">
+                <button mat-raised-button matTooltip="Crear nueva notificación" color="primary" type="button"
+                        (click)="newNotification()">
+                    <span>Nueva notificaci&oacute;n</span>
+                </button>
+            </ng-template>
+        </div>
+    </div>
+    <div class="card-body">
+        <mat-tab-group>
+            <mat-tab label="Complejos">
+
+                <mat-table class="lmat-elevation-z8" #table [dataSource]="locationDatasource" matSort
+                           #sort1="matSort"
+                           matSortActive="id">
+
+                    <ng-container matColumnDef="name">
+                        <mat-header-cell *matHeaderCellDef>Nombre</mat-header-cell>
+                        <mat-cell *matCellDef="let location">{{location.name}}</mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="district">
+                        <mat-header-cell *matHeaderCellDef>Distrito</mat-header-cell>
+                        <mat-cell *matCellDef="let location">{{location.district.name}}</mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="address">
+                        <mat-header-cell *matHeaderCellDef>Dirección</mat-header-cell>
+                        <mat-cell *matCellDef="let location">{{location.address}}</mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="updateDate">
+                        <mat-header-cell *matHeaderCellDef>&Uacute;ltima modificaci&oacute;n
+                        </mat-header-cell>
+                        <mat-cell *matCellDef="let location"
+                                  class="email-cell">{{location.updateDate || location.createDate | date: 'dd/MM/yyyy HH:mm'}}</mat-cell>
+                    </ng-container>
+
+                    <mat-header-row *matHeaderRowDef="locationDisplayedColumns"></mat-header-row>
+
+                    <mat-row *matRowDef="let row; columns: locationDisplayedColumns"></mat-row>
+                </mat-table>
+
+                <div class="mat-table-message" *ngIf="!locationDatasource.hasItems">No se han encontrado complejos
+                </div>
+
+                <div class="mat-table__bottom mat-table__bottom--padding">
+                    <mat-spinner [diameter]="20" *ngIf="locationDatasource.loading | async"></mat-spinner>
+                    <mat-paginator #locationPaginator [pageSize]="pageSize"
+                                   [pageSizeOptions]="[10, 15, 20, 100, 200]"
+                                   [length]="locationDatasource.paginator | async"
+                                   [showFirstLastButtons]="true"></mat-paginator>
+                </div>
+            </mat-tab>
+
+            <mat-tab label="Canchas">
+
+                <mat-table class="lmat-elevation-z8" #table [dataSource]="fieldDatasource" matSort #sort1="matSort"
+                           matSortActive="id">
+
+                    <ng-container matColumnDef="name">
+                        <mat-header-cell *matHeaderCellDef>Nombre</mat-header-cell>
+                        <mat-cell *matCellDef="let field">{{field.name || field.number}}</mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="location">
+                        <mat-header-cell *matHeaderCellDef>Complejo</mat-header-cell>
+                        <mat-cell *matCellDef="let field">{{field.location.name}}</mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="district">
+                        <mat-header-cell *matHeaderCellDef>Distrito</mat-header-cell>
+                        <mat-cell *matCellDef="let field">{{field.location.district.name}}</mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="updateDate">
+                        <mat-header-cell *matHeaderCellDef>&Uacute;ltima modificaci&oacute;n
+                        </mat-header-cell>
+                        <mat-cell *matCellDef="let field"
+                                  class="email-cell">{{field.updateDate || field.createDate | date: 'dd/MM/yyyy HH:mm'}}</mat-cell>
+                    </ng-container>
+
+                    <mat-header-row *matHeaderRowDef="fieldDisplayedColumns"></mat-header-row>
+
+                    <mat-row *matRowDef="let row; columns: fieldDisplayedColumns"></mat-row>
+                </mat-table>
+                <!-- Message for empty data  -->
+                <div class="mat-table-message" *ngIf="!fieldDatasource.hasItems">No se han encontrado canchas</div>
+
+                <div class="mat-table__bottom mat-table__bottom--padding">
+                    <mat-spinner [diameter]="20" *ngIf="fieldDatasource.loading | async"></mat-spinner>
+                    <mat-paginator #fieldPaginator [pageSize]="pageSize" [pageSizeOptions]="[10, 15, 20, 100, 200]"
+                                   [length]="fieldDatasource.paginator | async"
+                                   [showFirstLastButtons]="true"></mat-paginator>
+                </div>
+            </mat-tab>
+
+            <mat-tab label="Reservas">
+                <mat-table class="lmat-elevation-z8" #table [dataSource]="reserveDatasource" matSort #sort1="matSort"
+                           matSortActive="id">
+
+                    <ng-container matColumnDef="field">
+                        <mat-header-cell *matHeaderCellDef>Cancha</mat-header-cell>
+                        <mat-cell *matCellDef="let reserve">{{reserve.field.name}}</mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="date">
+                        <mat-header-cell *matHeaderCellDef>Fecha</mat-header-cell>
+                        <mat-cell *matCellDef="let reserve">{{reserve.date | date: 'dd/MM/yyyy'}}</mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="hour">
+                        <mat-header-cell *matHeaderCellDef>Horarios</mat-header-cell>
+                        <mat-cell *matCellDef="let reserve">{{reserve.startHour}} - {{reserve.endHour}}</mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="cost">
+                        <mat-header-cell *matHeaderCellDef>Costo</mat-header-cell>
+                        <mat-cell *matCellDef="let reserve">S/ {{reserve.price}}</mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="user">
+                        <mat-header-cell *matHeaderCellDef>Usuario</mat-header-cell>
+                        <mat-cell
+                                *matCellDef="let reserve">{{reserve.customer.name}} {{reserve.customer.lastName}}</mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="status">
+                        <mat-header-cell *matHeaderCellDef>Estado</mat-header-cell>
+                        <mat-cell *matCellDef="let reserve">{{getStatus(reserve.status)}}</mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="createDate">
+                        <mat-header-cell *matHeaderCellDef>Fecha de registro
+                        </mat-header-cell>
+                        <mat-cell *matCellDef="let reserve"
+                                  class="email-cell">{{reserve.createDate | date: 'dd/MM/yyyy HH:mm'}}</mat-cell>
+                    </ng-container>
+
+                    <mat-header-row *matHeaderRowDef="reserveDisplayedColumns"></mat-header-row>
+
+                    <mat-row *matRowDef="let row; columns: reserveDisplayedColumns"></mat-row>
+                </mat-table>
+                <!-- Message for empty data  -->
+                <div class="mat-table-message" *ngIf="!reserveDatasource.hasItems">No se han encontrado reservas</div>
+
+                <div class="mat-table__bottom mat-table__bottom--padding">
+                    <mat-spinner [diameter]="20" *ngIf="reserveDatasource.loading | async"></mat-spinner>
+                    <mat-paginator #reservePaginator [pageSize]="pageSize" [pageSizeOptions]="[10, 15, 20, 100, 200]"
+                                   [length]="reserveDatasource.paginator | async"
+                                   [showFirstLastButtons]="true"></mat-paginator>
+                </div>
+            </mat-tab>
+
+            <mat-tab label="Usuarios">
+
+                <mat-table class="lmat-elevation-z8" #table [dataSource]="userDatasource" matSort #sort1="matSort"
+                           matSortActive="id">
+
+                    <ng-container matColumnDef="name">
+                        <mat-header-cell *matHeaderCellDef>Nombre</mat-header-cell>
+                        <mat-cell *matCellDef="let user">{{user.name}}</mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="email">
+                        <mat-header-cell *matHeaderCellDef>Correo Electr&oacute;nico</mat-header-cell>
+                        <mat-cell *matCellDef="let user">{{user.email}}</mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="profile">
+                        <mat-header-cell *matHeaderCellDef>Perfil</mat-header-cell>
+                        <mat-cell *matCellDef="let user">{{user.roles.length == 0 ? '' : user.roles[0].name}}</mat-cell>
+                    </ng-container>
+
+                    <mat-header-row *matHeaderRowDef="userDisplayedColumns"></mat-header-row>
+
+                    <mat-row *matRowDef="let row; columns: userDisplayedColumns"></mat-row>
+                </mat-table>
+                <!-- Message for empty data  -->
+                <div class="mat-table-message" *ngIf="!userDatasource.hasItems">No se han encontrado usuarios</div>
+
+                <div class="mat-table__bottom mat-table__bottom--padding">
+                    <mat-spinner [diameter]="20" *ngIf="userDatasource.loading | async"></mat-spinner>
+                    <mat-paginator #userPaginator [pageSize]="pageSize" [pageSizeOptions]="[10, 15, 20, 100, 200]"
+                                   [length]="userDatasource.paginator | async"
+                                   [showFirstLastButtons]="true"></mat-paginator>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+</div>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Mi Pichanga | CMS</title>
+    <base href="/">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="assets/img/logos/favicon.ico" />
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700|Roboto:300,400,500,600,700" rel="stylesheet" />
+
+    <script defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBT2BrYyDMkYBuRNy5JHYyLD20XiykRuHM">
+    </script>
+
+    <!-- INT -->
+    <!--<script src="https://pocpaymentserve.s3.amazonaws.com/payform.min.js"></script>-->
+    <!-- PROD -->
+    <script src="https://static-content.vnforapps.com/elements/v1/payform.min.js"></script>
+    <script type="text/javascript">
+        let cardNumber;
+        let cardExpiry;
+        let cardCvv;
+
+        function loadLibrariesVisanet(sessionKey, merchantId, reserveId, amount, callback) {
+            var configuration = {
+                sessionkey: sessionKey,
+                channel: "web",
+                merchantid: merchantId,
+                purchasenumber: reserveId,
+                amount: amount,
+                callbackurl: "",
+                language: "es",
+                font: "https://fonts.googleapis.com/css?family=Montserrat:400&display=swap"
+            }
+            payform.setConfiguration(configuration);
+
+            var elementStyles = {
+                base: {
+                    color: '#666666',
+                    fontWeight: 700,
+                    fontFamily: "'Montserrat', sans-serif",
+                    fontSize: '16px',
+                    fontSmoothing: 'antialiased',
+                    placeholder: {
+                        color: '#999999'
+                    },
+                    autofill: {
+                        color: '#e39f48',
+                    }
+                },
+                invalid: {
+                    color: '#E25950',
+                    '::placeholder': {
+                        color: '#FFCCA5',
+                    }
+                }
+            };
+
+            cardNumber = payform.createElement(
+                'card-number', {
+                    style: elementStyles,
+                    placeholder: 'Número de Tarjeta'
+                },
+                'txtNumeroTarjeta'
+            );
+
+            cardNumber.then(element => {
+                element.on('bin', function(data) {
+                    if (callback.onCardNumberBin)
+                        callback.onCardNumberBin(data);
+                });
+                element.on('change', function(data) {
+                    if (callback.onCardNumberChange)
+                        callback.onCardNumberChange(data);
+                });
+                element.on('dcc', function(data) {
+                    if (callback.onCardNumberDcc)
+                        callback.onCardNumberDcc(data);
+                });
+                element.on('installments', function(data) {
+                    if (callback.onCardNumberInstallments)
+                        callback.onCardNumberInstallments(data);
+                });
+            });
+
+            cardExpiry = payform.createElement(
+                'card-expiry', {
+                    style: elementStyles,
+                    placeholder: 'MM/AA'
+                },
+                'txtFechaVencimiento'
+            );
+            cardExpiry.then(element => {
+                element.on('change', function(data) {
+                    if (callback.onCardExpiryChange)
+                        callback.onCardExpiryChange(data);
+                })
+            });
+
+            cardCvv = payform.createElement(
+                'card-cvc', {
+                    style: elementStyles,
+                    placeholder: 'CVV'
+                },
+                'txtCvv'
+            );
+            cardCvv.then(element => {
+                element.on('change', function(event) {
+                    if (callback.onCardCvvChange)
+                        callback.onCardCvvChange(event);
+                })
+            });
+        }
+
+        function requestToken(data, callback) {
+            if (cardNumber && cardExpiry && cardCvv) {
+                payform.createToken([cardNumber, cardExpiry, cardCvv], data)
+                    .then((data) => {
+                        callback.onTokenGenerated(data);
+                    })
+                    .catch((error) => {
+                        callback.onTokenGenerationError(error);
+                    });
+            } else {
+                console.error("Invalid inputs to payment.");
+            }
+        }
+    </script>
+</head>
+
+<body kt-root id="kt_body"></body>
+
+</html>

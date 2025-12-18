@@ -1,0 +1,88 @@
+<div class="card card-custom">
+    <div class="card-header" style="background: #2e3448">
+        <div class="card-title">
+            <img alt="logo" src="assets/img/logos/logo-clean.png" style="width: 110px; height: 25px"/>
+        </div>
+        <div class="card-toolbar">
+            <button mat-raised-button color="danger" type="button" (click)="dialogRef.close()">
+                Cerrar
+            </button>
+        </div>
+    </div>
+    <!-- Body -->
+    <div class="card-body">
+        <!--begin::Item-->
+        <div class="d-flex align-items-center mb-10">
+            <!--begin::Bullet-->
+            <span class="bullet bullet-bar bg-success align-self-stretch mr-4"></span>
+            <!--end::Bullet-->
+
+            <!--begin::Text-->
+            <div class="d-flex flex-column flex-grow-1">
+                <a href="javascript:;" class="text-dark-75 text-hover-primary font-weight-bold font-size-lg mb-1">
+                    {{data.id}}
+                </a>
+                <span class="text-muted font-weight-bold">
+                    N&uacute;mero de pedido
+                </span>
+            </div>
+        </div>
+        <!--end:Item-->
+
+        <!--begin::Item-->
+        <div class="d-flex align-items-center mb-10">
+            <!--begin::Bullet-->
+            <span class="bullet bullet-bar bg-primary align-self-stretch mr-4"></span>
+            <!--end::Bullet-->
+
+            <!--begin::Text-->
+            <div class="d-flex flex-column flex-grow-1">
+                <a href="javascript:;" class="text-dark-75 text-hover-primary font-weight-bold font-size-lg mb-1">
+                    {{data.customer.name}}
+                </a>
+                <span class="text-muted font-weight-bold">
+                    Cliente
+                </span>
+            </div>
+        </div>
+        <!--end::Item-->
+
+        <!--begin::Item-->
+        <div class="d-flex align-items-center mb-10">
+            <!--begin::Bullet-->
+            <span class="bullet bullet-bar bg-warning align-self-stretch mr-4"></span>
+            <!--end::Bullet-->
+
+            <!--begin::Text-->
+            <div class="d-flex flex-column flex-grow-1">
+                <a href="javascript:;"
+                   class="text-dark-75 text-hover-primary font-size-sm font-weight-bold font-size-lg mb-1">
+                    {{data.field.name}}, {{data.field.location.name}}
+                </a>
+                <span class="text-muted font-weight-bold">
+                    Localizaci&oacute;n
+                </span>
+            </div>
+        </div>
+        <!--end::Item-->
+
+        <!--begin::Item-->
+        <div class="d-flex align-items-center mb-10">
+            <!--begin::Bullet-->
+            <span class="bullet bullet-bar bg-info align-self-stretch mr-4"></span>
+            <!--end::Bullet-->
+
+            <!--begin::Text-->
+            <div class="d-flex flex-column flex-grow-1">
+                <a href="javascript:;" class="text-dark-75 text-hover-primary font-weight-bold font-size-lg mb-1">
+                    {{data.date}} {{data.hour}}
+                </a>
+                <span class="text-muted font-weight-bold">
+                    Fecha y hora
+                </span>
+            </div>
+        </div>
+        <!--end::Item-->
+
+    </div>
+</div>

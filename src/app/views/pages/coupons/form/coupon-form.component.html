@@ -1,0 +1,146 @@
+<mat-progress-bar
+        *ngIf="actionLoading"
+        class="example-margin"
+        color="primary"
+        mode="indeterminate">
+</mat-progress-bar>
+
+<div class="card card-custom gutter-b">
+    <div class="card-header">
+        <div class="card-title">
+            <h3 class="card-label">Informaci&oacute;n del cup&oacute;n</h3>
+        </div>
+        <div class="card-toolbar">
+            <button mat-raised-button
+                    color="primary"
+                    type="button"
+                    [disabled]="actionLoading"
+                    (click)="save()">
+                <span>Guardar</span>
+            </button>
+        </div>
+    </div>
+    <div class="card-body">
+        <form [formGroup]="couponForm" class="form form-group-seperator-dashed" (ngSubmit)="save()">
+
+            <kt-alert *ngIf="hasFormErrors || errorMessage" type="warn" [showCloseButton]="true" [duration]="10000">
+                {{errorMessage || 'El formulario tiene algunos errores de llenado, por favor revísalos y vuelve a intentar.'}}
+            </kt-alert>
+
+            <div class="form-section form-section-first">
+                <div class="form-group">
+                    <mat-form-field class="mat-form-field-fluid">
+                        <input matInput placeholder="Nombre" formControlName="name" autocomplete="off">
+                        <mat-error>
+                            Nombre es <strong>requerido</strong>
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div class="form-group">
+                            <mat-slide-toggle (change)="isForLocation = !isForLocation" class="pb-5"
+                                              [checked]="isForLocation">
+                                ¿El cup&oacute;n es para un complejo?
+                            </mat-slide-toggle>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-8" [hidden]="!isForLocation">
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <input matInput placeholder="Complejo" formControlName="location"
+                                       [matAutocomplete]="location_autocomplete">
+                                <mat-autocomplete #location_autocomplete="matAutocomplete"
+                                                  (optionSelected)="onLocationChange($event)">
+                                    <mat-option *ngFor="let location of filteredLocations | async"
+                                                [value]="location">
+                                        {{location}}
+                                    </mat-option>
+                                </mat-autocomplete>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div class="col-lg-8" [hidden]="isForLocation">
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <input matInput placeholder="Cancha" formControlName="field"
+                                       [matAutocomplete]="field_autocomplete">
+                                <mat-autocomplete #field_autocomplete="matAutocomplete">
+                                    <mat-option *ngIf="isSearchingFields">Buscando...</mat-option>
+                                    <mat-option *ngFor="let field of filteredFields | async"
+                                                (onSelectionChange)="onFieldChange($event)"
+                                                [value]="field.location.name + ' (' + field.location.address + ') - ' + field.name"
+                                                [id]="field.id.toString()">
+                                        {{field.location.name}} ({{field.location.address}}) - {{field.name}}
+                                    </mat-option>
+                                </mat-autocomplete>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div class="form-group">
+                            <mat-slide-toggle (change)="isForAmount = !isForAmount" class="pb-5"
+                                              [checked]="isForAmount">
+                                ¿El cup&oacute;n es por un monto fijo?
+                            </mat-slide-toggle>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-8" [hidden]="!isForAmount">
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <input matInput placeholder="Monto" formControlName="amount">
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div class="col-lg-8" [hidden]="isForAmount">
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <input matInput placeholder="Porcentaje" formControlName="percentage">
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-2"></div>
+                    <div class="col-lg-4">
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <input matInput [min]="today" [matDatepicker]="startDate" formControlName="startDate"
+                                       placeholder="Fecha inicio" disabled autocomplete="off">
+                                <mat-datepicker-toggle matSuffix [for]="startDate"></mat-datepicker-toggle>
+                                <mat-datepicker #startDate disabled="false"></mat-datepicker>
+                                <mat-error>
+                                    Fecha inicio es <strong>requerida</strong>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="form-group">
+                            <mat-form-field class="mat-form-field-fluid">
+                                <input matInput [min]="today" [matDatepicker]="endDate" formControlName="endDate"
+                                       placeholder="Fecha fin" disabled autocomplete="off">
+                                <mat-datepicker-toggle matSuffix [for]="endDate"></mat-datepicker-toggle>
+                                <mat-datepicker #endDate disabled="false"></mat-datepicker>
+                                <mat-error>
+                                    Fecha fin es <strong>requerida</strong>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
